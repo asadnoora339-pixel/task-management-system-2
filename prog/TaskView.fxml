@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="lab.prog.TaskController"
+      style="-fx-padding: 20; -fx-background-color: #eef3f7;">
+
+    <MenuBar>
+        <Menu text="File">
+            <MenuItem text="Exit" onAction="#exitApp"/>
+        </Menu>
+
+        <Menu text="Appearance">
+            <MenuItem text="Arial Font" onAction="#setArial"/>
+            <MenuItem text="Verdana Font" onAction="#setVerdana"/>
+            <MenuItem text="Bold Style" onAction="#setBold"/>
+        </Menu>
+
+        <Menu text="Help">
+            <MenuItem text="About" onAction="#showAbout"/>
+        </Menu>
+    </MenuBar>
+
+    <Label text="Task Management System"
+           style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #1e3c72;"/>
+
+    <HBox spacing="10">
+        <TextField fx:id="titleField" promptText="Task Title"/>
+        <TextField fx:id="statusField" promptText="open / closed"/>
+        <TextField fx:id="addedByField" promptText="Added By"/>
+        <TextField fx:id="dateField" promptText="yyyy-mm-dd"/>
+        <Button text="Add Task" onAction="#addTask"/>
+    </HBox>
+
+    <HBox spacing="10">
+        <Button text="Tasks Added By Ali" onAction="#showAliTasks"/>
+        <Button text="Earliest 4 Tasks" onAction="#showEarliestTasks"/>
+        <Button text="Start with A and 7 Letters" onAction="#showSevenLettersTasks"/>
+        <Button text="Most Active User" onAction="#showMostActiveUser"/>
+        <Button text="Count Open / Closed" onAction="#showStatusCount"/>
+        <Button text="Count Sami Tasks" onAction="#showSamiCount"/>
+        <Button text="Show All Tasks" onAction="#showAllTasks"/>
+    </HBox>
+
+    <ListView fx:id="listView" prefHeight="400"/>
+
+    <Label fx:id="totalLabel" text="Total Tasks: 0"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+</VBox>
